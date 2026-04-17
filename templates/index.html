@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание визиток</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #f5f5f5; color: #111; padding: 40px 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { font-size: 24px; font-weight: 600; margin-bottom: 24px; letter-spacing: -0.5px; }
+        .form { background: #fff; padding: 24px; border-radius: 8px; margin-bottom: 24px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .form-full { margin-bottom: 16px; }
+        label { display: block; font-size: 12px; font-weight: 500; margin-bottom: 6px; color: #666; }
+        input { width: 100%; padding: 12px; border: 1px solid #e0e0e0; border-radius: 6px; font-size: 14px; }
+        input:focus { outline: none; border-color: #111; }
+        button { background: #111; color: #fff; border: none; padding: 12px 24px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; }
+        button:hover { background: #333; }
+        .cards-list { background: #fff; border-radius: 8px; overflow: hidden; }
+        .card-item { padding: 16px 24px; border-bottom: 1px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center; }
+        .card-item:last-child { border-bottom: none; }
+        .card-info { font-size: 14px; }
+        .card-info strong { display: block; margin-bottom: 2px; }
+        .card-info span { font-size: 12px; color: #666; }
+        .card-actions { display: flex; gap: 8px; }
+        .btn-small { padding: 8px 16px; font-size: 12px; }
+        .btn-outline { background: transparent; border: 1px solid #e0e0e0; color: #111; }
+        .btn-outline:hover { background: #f5f5f5; }
+        .empty { padding: 40px; text-align: center; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Создание визиток</h1>
+        
+        <div class="form">
+            <div class="form-row">
+                <div><label>Имя</label><input type="text" id="name" placeholder="Иван Иванов"></div>
+                <div><label>Должность</label><input type="text" id="position" placeholder="Менеджер"></div>
+            </div>
+            <div class="form-row">
+                <div><label>Телефон</label><input type="tel" id="phone" placeholder="+7 (999) 000-00-00"></div>
+                <div><label>Email</label><input type="email" id="email" placeholder="ivan@example.com"></div>
+            </div>
+            <div class="form-row">
+                <div><label>Компания</label><input type="text" id="company" placeholder="ООО Рога и копыта"></div>
+                <div><label>Сайт</label><input type="text" id="website" placeholder="example.com"></div>
+            </div>
+            <button onclick="createCard()">Создать визитку</button>
+        </div>
+        
+        <h1>Визитки</h1>
+        <div class="cards-list" id="cardsList">
+            <div class="empty">Загрузка...</div>
+        </div>
+    </div>
+    
+    <script>
+        function loadCards() {
+            fetch('/api/cards').then(r => r.json()).then(cards => {
+                const list = document.getElementById('cardsList');
+                if (cards.length === 0) {
+                    list.innerHTML = '<div class="empty">Визиток пока нет</div>';
+                    return;
+                }
+                list.innerHTML = cards.map(card => `
+                    <div class="card-item">
+                        <div class="card-info">
+                            <strong>${card.name}</strong>
+                            <span>${card.position} · ${card.company}</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-small btn-outline" onclick="viewCard('${card.id}')">QR</button>
+                            <button class="btn-small btn-outline" onclick="deleteCard('${card.id}')">Удалить</button>
+                        </div>
+                    </div>
+                `).join('');
+            });
+        }
+        
+        function createCard() {
+            const data = {
+                name: document.getElementById('name').value,
+                position: document.getElementById('position').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                company: document.getElementById('company').value,
+                website: document.getElementById('website').value
+            };
+            
+            if (!data.name) { alert('Введите имя'); return; }
+            
+            fetch('/api/cards', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(data)
+            }).then(r => r.json()).then(() => {
+                loadCards();
+                ['name','position','phone','email','company','website'].forEach(id => document.getElementById(id).value = '');
+            });
+        }
+        
+        function viewCard(id) {
+            window.open('/card/' + id, '_blank');
+        }
+        
+        function deleteCard(id) {
+            if (!confirm('Удалить визитку?')) return;
+            fetch('/api/cards/' + id, {method: 'DELETE'}).then(() => loadCards());
+        }
+        
+        loadCards();
+    </script>
+</body>
+</html>

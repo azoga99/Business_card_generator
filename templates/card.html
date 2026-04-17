@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Визитка</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #fff; color: #111; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .card { max-width: 360px; width: 100%; text-align: center; }
+        .card-header { margin-bottom: 32px; }
+        .company { font-size: 12px; color: #888; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+        .name { font-size: 28px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 4px; }
+        .position { font-size: 14px; color: #666; }
+        
+        .divider { width: 40px; height: 1px; background: #e0e0e0; margin: 24px auto; }
+        
+        .contacts { margin-bottom: 32px; }
+        .contact-item { display: block; font-size: 14px; color: #111; text-decoration: none; padding: 8px 0; }
+        .contact-item:hover { color: #666; }
+        
+        .qr-section { margin-top: 24px; }
+        .qr-label { font-size: 11px; color: #999; margin-bottom: 12px; }
+        .qr-img { width: 140px; height: 140px; }
+        
+        .btn { display: block; width: 100%; background: #111; color: #fff; border: none; padding: 16px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 24px; }
+        .btn:hover { background: #333; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="card-header">
+            <div class="company" id="company"></div>
+            <div class="name" id="name"></div>
+            <div class="position" id="position"></div>
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="contacts">
+            <a class="contact-item" id="phone" href="#"></a>
+            <a class="contact-item" id="email" href="#"></a>
+            <a class="contact-item" id="website" href="#"></a>
+        </div>
+        
+        <div class="qr-section">
+            <div class="qr-label">Сохраните контакт</div>
+            <img class="qr-img" id="qr" src="" alt="QR">
+        </div>
+        
+        <button class="btn" onclick="saveContact()">Добавить в контакты</button>
+    </div>
+    
+    <script>
+        let cardData = null;
+        
+        fetch('/api/cards/{{ card_id }}').then(r => r.json()).then(data => {
+            cardData = data;
+            document.getElementById('company').textContent = data.company || '';
+            document.getElementById('name').textContent = data.name || '';
+            document.getElementById('position').textContent = data.position || '';
+            
+            const phone = document.getElementById('phone');
+            phone.textContent = data.phone || '';
+            phone.href = 'tel:' + data.phone;
+            phone.style.display = data.phone ? 'block' : 'none';
+            
+            const email = document.getElementById('email');
+            email.textContent = data.email || '';
+            email.href = 'mailto:' + data.email;
+            email.style.display = data.email ? 'block' : 'none';
+            
+            const website = document.getElementById('website');
+            website.textContent = data.website || '';
+            website.href = 'https://' + data.website;
+            website.style.display = data.website ? 'block' : 'none';
+            
+            document.getElementById('qr').src = '/api/qr/{{ card_id }}';
+        });
+        
+        function saveContact() {
+            window.location.href = '/api/vcard/{{ card_id }}';
+        }
+    </script>
+</body>
+</html>

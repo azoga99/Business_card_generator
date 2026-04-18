@@ -4,182 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Визитка</title>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        :root {
-            --accent: #2563eb;
-            --bg: #0f0f0f;
-            --card-bg: #1a1a1a;
-            --text: #fff;
-            --text-muted: #888;
-            --border: #2a2a2a;
-        }
-        
-        body {
-            font-family: 'Manrope', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            background-image: 
-                radial-gradient(circle at 20% 80%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.1) 0%, transparent 50%);
-        }
-        
-        .card {
-            max-width: 380px;
-            width: 100%;
-            background: var(--card-bg);
-            border-radius: 24px;
-            padding: 40px 32px;
-            border: 1px solid var(--border);
-            animation: fadeIn 0.6s ease-out;
-        }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fafafa; color: #111; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .card { max-width: 340px; width: 100%; background: #fff; border-radius: 16px; padding: 40px 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.06); text-align: center; }
         
         .avatar {
-            width: 80px;
-            height: 80px;
+            width: 72px;
+            height: 72px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), #60a5fa);
+            background: #111;
+            color: #fff;
             margin: 0 auto 24px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 28px;
-            font-weight: 600;
+            font-size: 22px;
+            font-weight: 500;
             animation: pulse 2s ease-in-out infinite;
         }
         
         @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
-            50% { box-shadow: 0 0 0 12px rgba(37, 99, 235, 0); }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0,0,0,0.15); }
+            50% { box-shadow: 0 0 0 10px rgba(0,0,0,0); }
         }
         
-        .company {
-            font-size: 11px;
-            color: var(--accent);
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
+        .company { font-size: 11px; color: #888; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+        .name { font-size: 24px; font-weight: 600; margin-bottom: 4px; }
+        .position { font-size: 14px; color: #666; }
         
-        .name {
-            font-size: 26px;
-            font-weight: 700;
-            margin-bottom: 4px;
-            animation: slideUp 0.6s ease-out 0.1s both;
-        }
+        .divider { width: 32px; height: 1px; background: #e0e0e0; margin: 24px auto; }
         
-        .position {
-            font-size: 14px;
-            color: var(--text-muted);
-            animation: slideUp 0.6s ease-out 0.2s both;
-        }
+        .contacts { margin-bottom: 24px; }
+        .contact-item { display: block; font-size: 14px; color: #111; text-decoration: none; padding: 8px 0; }
+        .contact-item:hover { color: #666; }
         
-        .divider {
-            width: 40px;
-            height: 2px;
-            background: var(--accent);
-            margin: 28px auto;
-            animation: slideUp 0.6s ease-out 0.3s both;
-        }
+        .qr-section { margin-top: 20px; }
+        .qr-label { font-size: 10px; color: #999; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+        .qr-img { width: 110px; height: 110px; }
         
-        .contacts {
-            animation: slideUp 0.6s ease-out 0.4s both;
-        }
-        
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 14px;
-            color: var(--text);
-            text-decoration: none;
-            padding: 12px 16px;
-            background: var(--bg);
-            border-radius: 12px;
-            margin-bottom: 8px;
-            transition: all 0.2s ease;
-        }
-        
-        .contact-item:hover {
-            background: var(--border);
-            transform: translateX(4px);
-        }
-        
-        .contact-item .icon {
-            width: 20px;
-            height: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent);
-        }
-        
-        .qr-section {
-            margin-top: 28px;
-            padding: 24px;
-            background: var(--bg);
-            border-radius: 16px;
-            animation: slideUp 0.6s ease-out 0.5s both;
-        }
-        
-        .qr-label {
-            font-size: 11px;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 16px;
-        }
-        
-        .qr-img {
-            width: 120px;
-            height: 120px;
-            border-radius: 8px;
-        }
-        
-        .btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            background: var(--accent);
-            color: #fff;
-            border: none;
-            padding: 16px;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 20px;
-            transition: all 0.2s ease;
-            animation: slideUp 0.6s ease-out 0.6s both;
-        }
-        
-        .btn:hover {
-            background: #1d4ed8;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.3);
-        }
-        
-        .hidden { display: none !important; }
+        .btn { display: block; width: 100%; background: #111; color: #fff; border: none; padding: 14px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; margin-top: 20px; }
+        .btn:hover { background: #333; }
+        .hidden { display: none; }
     </style>
 </head>
 <body>
@@ -193,18 +59,9 @@
         <div class="divider"></div>
         
         <div class="contacts">
-            <a class="contact-item hidden" id="phoneBlock" href="#">
-                <span class="icon">📱</span>
-                <span id="phone"></span>
-            </a>
-            <a class="contact-item hidden" id="emailBlock" href="#">
-                <span class="icon">✉️</span>
-                <span id="email"></span>
-            </a>
-            <a class="contact-item hidden" id="websiteBlock" href="#">
-                <span class="icon">🌐</span>
-                <span id="website"></span>
-            </a>
+            <a class="contact-item hidden" id="phoneBlock" href="#"></a>
+            <a class="contact-item hidden" id="emailBlock" href="#"></a>
+            <a class="contact-item hidden" id="websiteBlock" href="#"></a>
         </div>
         
         <div class="qr-section">
@@ -212,16 +69,11 @@
             <img class="qr-img" id="qr" src="" alt="QR">
         </div>
         
-        <button class="btn" onclick="saveContact()">
-            <span>📲</span> Добавить в контакты
-        </button>
+        <button class="btn" onclick="saveContact()">Добавить в контакты</button>
     </div>
     
     <script>
-        let cardData = null;
-        
         fetch('/api/cards/{{ card_id }}').then(r => r.json()).then(data => {
-            cardData = data;
             const nameParts = data.name.split(' ');
             const initials = nameParts.map(p => p[0]).join('').toUpperCase().slice(0, 2);
             document.getElementById('avatar').textContent = initials;
@@ -230,19 +82,19 @@
             document.getElementById('position').textContent = data.position || '';
             
             if (data.phone) {
-                document.getElementById('phone').textContent = data.phone;
+                document.getElementById('phoneBlock').textContent = data.phone;
                 document.getElementById('phoneBlock').href = 'tel:' + data.phone;
                 document.getElementById('phoneBlock').classList.remove('hidden');
             }
             
             if (data.email) {
-                document.getElementById('email').textContent = data.email;
+                document.getElementById('emailBlock').textContent = data.email;
                 document.getElementById('emailBlock').href = 'mailto:' + data.email;
                 document.getElementById('emailBlock').classList.remove('hidden');
             }
             
             if (data.website) {
-                document.getElementById('website').textContent = data.website;
+                document.getElementById('websiteBlock').textContent = data.website;
                 document.getElementById('websiteBlock').href = 'https://' + data.website;
                 document.getElementById('websiteBlock').classList.remove('hidden');
             }

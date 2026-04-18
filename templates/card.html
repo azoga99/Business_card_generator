@@ -4,43 +4,207 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Визитка</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #fff; color: #111; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-        .card { max-width: 360px; width: 100%; text-align: center; }
-        .card-header { margin-bottom: 32px; }
-        .company { font-size: 12px; color: #888; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
-        .name { font-size: 28px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 4px; }
-        .position { font-size: 14px; color: #666; }
         
-        .divider { width: 40px; height: 1px; background: #e0e0e0; margin: 24px auto; }
+        :root {
+            --accent: #2563eb;
+            --bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --text: #fff;
+            --text-muted: #888;
+            --border: #2a2a2a;
+        }
         
-        .contacts { margin-bottom: 32px; }
-        .contact-item { display: block; font-size: 14px; color: #111; text-decoration: none; padding: 8px 0; }
-        .contact-item:hover { color: #666; }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.1) 0%, transparent 50%);
+        }
         
-        .qr-section { margin-top: 24px; }
-        .qr-label { font-size: 11px; color: #999; margin-bottom: 12px; }
-        .qr-img { width: 140px; height: 140px; }
+        .card {
+            max-width: 380px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 40px 32px;
+            border: 1px solid var(--border);
+            animation: fadeIn 0.6s ease-out;
+        }
         
-        .btn { display: block; width: 100%; background: #111; color: #fff; border: none; padding: 16px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 24px; }
-        .btn:hover { background: #333; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #60a5fa);
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 600;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+            50% { box-shadow: 0 0 0 12px rgba(37, 99, 235, 0); }
+        }
+        
+        .company {
+            font-size: 11px;
+            color: var(--accent);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .name {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            animation: slideUp 0.6s ease-out 0.1s both;
+        }
+        
+        .position {
+            font-size: 14px;
+            color: var(--text-muted);
+            animation: slideUp 0.6s ease-out 0.2s both;
+        }
+        
+        .divider {
+            width: 40px;
+            height: 2px;
+            background: var(--accent);
+            margin: 28px auto;
+            animation: slideUp 0.6s ease-out 0.3s both;
+        }
+        
+        .contacts {
+            animation: slideUp 0.6s ease-out 0.4s both;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--text);
+            text-decoration: none;
+            padding: 12px 16px;
+            background: var(--bg);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .contact-item:hover {
+            background: var(--border);
+            transform: translateX(4px);
+        }
+        
+        .contact-item .icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+        }
+        
+        .qr-section {
+            margin-top: 28px;
+            padding: 24px;
+            background: var(--bg);
+            border-radius: 16px;
+            animation: slideUp 0.6s ease-out 0.5s both;
+        }
+        
+        .qr-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        
+        .qr-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 8px;
+        }
+        
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.2s ease;
+            animation: slideUp 0.6s ease-out 0.6s both;
+        }
+        
+        .btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.3);
+        }
+        
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
     <div class="card">
-        <div class="card-header">
-            <div class="company" id="company"></div>
-            <div class="name" id="name"></div>
-            <div class="position" id="position"></div>
-        </div>
+        <div class="avatar" id="avatar"></div>
+        
+        <div class="company" id="company"></div>
+        <div class="name" id="name"></div>
+        <div class="position" id="position"></div>
         
         <div class="divider"></div>
         
         <div class="contacts">
-            <a class="contact-item" id="phone" href="#"></a>
-            <a class="contact-item" id="email" href="#"></a>
-            <a class="contact-item" id="website" href="#"></a>
+            <a class="contact-item hidden" id="phoneBlock" href="#">
+                <span class="icon">📱</span>
+                <span id="phone"></span>
+            </a>
+            <a class="contact-item hidden" id="emailBlock" href="#">
+                <span class="icon">✉️</span>
+                <span id="email"></span>
+            </a>
+            <a class="contact-item hidden" id="websiteBlock" href="#">
+                <span class="icon">🌐</span>
+                <span id="website"></span>
+            </a>
         </div>
         
         <div class="qr-section">
@@ -48,7 +212,9 @@
             <img class="qr-img" id="qr" src="" alt="QR">
         </div>
         
-        <button class="btn" onclick="saveContact()">Добавить в контакты</button>
+        <button class="btn" onclick="saveContact()">
+            <span>📲</span> Добавить в контакты
+        </button>
     </div>
     
     <script>
@@ -56,24 +222,30 @@
         
         fetch('/api/cards/{{ card_id }}').then(r => r.json()).then(data => {
             cardData = data;
+            const nameParts = data.name.split(' ');
+            const initials = nameParts.map(p => p[0]).join('').toUpperCase().slice(0, 2);
+            document.getElementById('avatar').textContent = initials;
             document.getElementById('company').textContent = data.company || '';
             document.getElementById('name').textContent = data.name || '';
             document.getElementById('position').textContent = data.position || '';
             
-            const phone = document.getElementById('phone');
-            phone.textContent = data.phone || '';
-            phone.href = 'tel:' + data.phone;
-            phone.style.display = data.phone ? 'block' : 'none';
+            if (data.phone) {
+                document.getElementById('phone').textContent = data.phone;
+                document.getElementById('phoneBlock').href = 'tel:' + data.phone;
+                document.getElementById('phoneBlock').classList.remove('hidden');
+            }
             
-            const email = document.getElementById('email');
-            email.textContent = data.email || '';
-            email.href = 'mailto:' + data.email;
-            email.style.display = data.email ? 'block' : 'none';
+            if (data.email) {
+                document.getElementById('email').textContent = data.email;
+                document.getElementById('emailBlock').href = 'mailto:' + data.email;
+                document.getElementById('emailBlock').classList.remove('hidden');
+            }
             
-            const website = document.getElementById('website');
-            website.textContent = data.website || '';
-            website.href = 'https://' + data.website;
-            website.style.display = data.website ? 'block' : 'none';
+            if (data.website) {
+                document.getElementById('website').textContent = data.website;
+                document.getElementById('websiteBlock').href = 'https://' + data.website;
+                document.getElementById('websiteBlock').classList.remove('hidden');
+            }
             
             document.getElementById('qr').src = '/api/qr/{{ card_id }}';
         });

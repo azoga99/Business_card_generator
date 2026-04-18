@@ -82,57 +82,6 @@ def delete_card(card_id):
 def show_card(card_id):
     return render_template('card.html', card_id=card_id)
 
-@app.route('/api/image/<card_id>')
-def generate_image(card_id):
-    from PIL import Image, ImageDraw, ImageFont
-    
-    conn = sqlite3.connect(DB_NAME)
-    c = conn.cursor()
-    c.execute('SELECT name, position, phone, email, company, website FROM employees WHERE id = ?', (card_id,))
-    row = c.fetchone()
-    conn.close()
-    
-    if not row:
-        return 'Not found', 404
-    
-    name, position, phone, email, company, website = row
-    
-    img = Image.new('RGB', (600, 400), 'white')
-    draw = ImageDraw.Draw(img)
-    
-    try:
-        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 24)
-        font_small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16)
-    except:
-        font = ImageFont.load_default()
-        font_small = ImageFont.load_default()
-    
-    name_parts = name.split()
-    initials = ''.join([p[0] for p in name_parts]).upper()[:2]
-    
-    draw.ellipse([260, 40, 340, 120], fill='black')
-    draw.text((285, 70), initials, fill='white', font=font)
-    
-    draw.text((300, 150), company or '', fill='gray', font=font_small)
-    draw.text((300, 180), name, fill='black', font=font)
-    draw.text((300, 210), position or '', fill='gray', font=font_small)
-    
-    y = 260
-    if phone:
-        draw.text((300, y), phone, fill='black', font=font_small)
-        y += 30
-    if email:
-        draw.text((300, y), email, fill='black', font=font_small)
-        y += 30
-    if website:
-        draw.text((300, y), website, fill='black', font=font_small)
-    
-    buf = io.BytesIO()
-    img.save(buf, 'PNG')
-    buf.seek(0)
-    
-    return send_file(buf, mimetype='image/png')
-
 @app.route('/api/qr/<card_id>')
 def generate_qr(card_id):
     qr_url = request.host_url + f'card/{card_id}'

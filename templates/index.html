@@ -83,7 +83,6 @@
                             <span>${card.position} · ${card.company}</span>
                         </div>
                         <div class="card-actions">
-                            <button class="btn-small btn-outline" onclick="downloadImage('${card.id}')">Скачать</button>
                             <button class="btn-small btn-outline" onclick="viewCard('${card.id}')">QR</button>
                             <button class="btn-small btn-outline" onclick="deleteCard('${card.id}')">Удалить</button>
                         </div>
@@ -124,10 +123,6 @@
         
         function viewCard(id) {
             window.open('/card/' + id, '_blank');
-        }
-        
-        function downloadImage(id) {
-            window.open('/api/image/' + id, '_blank');
         }
         
         function deleteCard(id) {

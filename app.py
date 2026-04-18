@@ -109,12 +109,16 @@ def generate_vcard(card_id):
         return jsonify({'error': 'Card not found'}), 404
     
     name, position, phone, email, company, website = row
+    parts = name.split()
+    last = parts[-1] if parts else ''
+    first = ' '.join(parts[:-1]) if len(parts) > 1 else ''
     vcard = f'''BEGIN:VCARD
 VERSION:3.0
+N:{last};{first};;;
 FN:{name}
-TITLE:{position}
 ORG:{company}
-TEL:{phone}
+TITLE:{position}
+TEL;TYPE=CELL:{phone}
 EMAIL:{email}
 URL:{website}
 END:VCARD'''

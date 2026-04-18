@@ -5,7 +5,6 @@ import uuid
 import qrcode
 import io
 from datetime import datetime
-from PIL import Image, ImageDraw
 
 app = Flask(__name__)
 DB_NAME = "business_cards.db"
@@ -85,6 +84,8 @@ def show_card(card_id):
 
 @app.route('/api/image/<card_id>')
 def generate_image(card_id):
+    from PIL import Image, ImageDraw, ImageFont
+    
     conn = sqlite3.connect(DB_NAME)
     c = conn.cursor()
     c.execute('SELECT name, position, phone, email, company, website FROM employees WHERE id = ?', (card_id,))
@@ -95,30 +96,36 @@ def generate_image(card_id):
         return 'Not found', 404
     
     name, position, phone, email, company, website = row
-    font = ImageFont.load_default()
     
     img = Image.new('RGB', (600, 400), 'white')
     draw = ImageDraw.Draw(img)
+    
+    try:
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 24)
+        font_small = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 16)
+    except:
+        font = ImageFont.load_default()
+        font_small = ImageFont.load_default()
     
     name_parts = name.split()
     initials = ''.join([p[0] for p in name_parts]).upper()[:2]
     
     draw.ellipse([260, 40, 340, 120], fill='black')
-    draw.text((300, 80), initials, fill='white', font=font, anchor='mm')
+    draw.text((285, 70), initials, fill='white', font=font)
     
-    draw.text((300, 150), company or '', fill='gray', font=font, anchor='mm')
-    draw.text((300, 180), name, fill='black', font=font, anchor='mm')
-    draw.text((300, 210), position or '', fill='gray', font=font, anchor='mm')
+    draw.text((300, 150), company or '', fill='gray', font=font_small)
+    draw.text((300, 180), name, fill='black', font=font)
+    draw.text((300, 210), position or '', fill='gray', font=font_small)
     
     y = 260
     if phone:
-        draw.text((300, y), phone, fill='black', font=font, anchor='mm')
+        draw.text((300, y), phone, fill='black', font=font_small)
         y += 30
     if email:
-        draw.text((300, y), email, fill='black', font=font, anchor='mm')
+        draw.text((300, y), email, fill='black', font=font_small)
         y += 30
     if website:
-        draw.text((300, y), website, fill='black', font=font, anchor='mm')
+        draw.text((300, y), website, fill='black', font=font_small)
     
     buf = io.BytesIO()
     img.save(buf, 'PNG')

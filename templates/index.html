@@ -36,16 +36,19 @@
         
         <div class="form">
             <div class="form-row">
-                <div><label>Имя</label><input type="text" id="name" placeholder="Иван Иванов"></div>
+                <div><label>Имя</label><input type="text" id="firstName" placeholder="Иван"></div>
+                <div><label>Фамилия</label><input type="text" id="lastName" placeholder="Иванов"></div>
+            </div>
+            <div class="form-row">
                 <div><label>Должность</label><input type="text" id="position" placeholder="Менеджер"></div>
-            </div>
-            <div class="form-row">
                 <div><label>Телефон</label><input type="tel" id="phone" placeholder="+7 (999) 000-00-00"></div>
-                <div><label>Email</label><input type="email" id="email" placeholder="ivan@example.com"></div>
             </div>
             <div class="form-row">
+                <div><label>Email</label><input type="email" id="email" placeholder="ivan@example.com"></div>
                 <div><label>Компания</label><input type="text" id="company" placeholder="ООО Рога и копыта"></div>
-                <div><label>Сайт</label><input type="text" id="website" placeholder="example.com"></div>
+            </div>
+            <div class="form-full">
+                <label>Сайт</label><input type="text" id="website" placeholder="example.com">
             </div>
             <button onclick="createCard()">Создать визитку</button>
         </div>
@@ -57,6 +60,15 @@
     </div>
     
     <script>
+        function validatePhone(phone) {
+            const cleaned = phone.replace(/\D/g, '');
+            return cleaned.length >= 10 && cleaned.length <= 15;
+        }
+        
+        function validateEmail(email) {
+            return /^[^@]+@[^@]+\.[^@]+$/.test(email);
+        }
+        
         function loadCards() {
             fetch('/api/cards').then(r => r.json()).then(cards => {
                 const list = document.getElementById('cardsList');
@@ -80,16 +92,24 @@
         }
         
         function createCard() {
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const name = firstName + ' ' + lastName;
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            
+            if (!firstName || !lastName) { alert('Введите имя и фамилию'); return; }
+            if (phone && !validatePhone(phone)) { alert('Неверный номер телефона'); return; }
+            if (email && !validateEmail(email)) { alert('Неверный email'); return; }
+            
             const data = {
-                name: document.getElementById('name').value,
+                name: name,
                 position: document.getElementById('position').value,
-                phone: document.getElementById('phone').value,
-                email: document.getElementById('email').value,
+                phone: phone,
+                email: email,
                 company: document.getElementById('company').value,
                 website: document.getElementById('website').value
             };
-            
-            if (!data.name) { alert('Введите имя'); return; }
             
             fetch('/api/cards', {
                 method: 'POST',
@@ -97,7 +117,7 @@
                 body: JSON.stringify(data)
             }).then(r => r.json()).then(() => {
                 loadCards();
-                ['name','position','phone','email','company','website'].forEach(id => document.getElementById(id).value = '');
+                ['firstName','lastName','position','phone','email','company','website'].forEach(id => document.getElementById(id).value = '');
             });
         }
         
